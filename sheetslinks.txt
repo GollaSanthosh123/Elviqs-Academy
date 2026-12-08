@@ -1,9 +1,12 @@
-DataAnalytics:GOOGLE_SHEET_LINK
-DataScience:GOOGLE_SHEET_LINK
-Generative AI:GOOGLE_SHEET_LINK
-AI & Machine Learning:GOOGLE_SHEET_LINK
-Full-Stack Development:GOOGLE_SHEET_LINK
-Python:GOOGLE_SHEET_LINK
-Java:GOOGLE_SHEET_LINK
-Cloud:GOOGLE_SHEET_LINK
-Aptitude:GOOGLE_SHEET_LINK
+
+# ELVIQ'S ACADEMY - GOOGLE SHEETS MAPPING
+
+DataAnalytics:https://docs.google.com/spreadsheets/d/1ZeT9AL9dFPZ6wtCEE1x1-0YkerND9nkRRRaMz8eP-Oo/edit
+DataScience:https://docs.google.com/spreadsheets/d/13Ek6Gyg1hD1b1N9tx0mM7_sWBFKRa0xJwE4yGAMlRNs/edit
+Generative AI:https://docs.google.com/spreadsheets/d/18QT7k9viBIQvdpvGsUqv5cei4eWuGRevnwWyW42CBDk/edit
+AI & Machine Learning:https://docs.google.com/spreadsheets/d/1WCvmqNMuD66hBIG_lS--85Q1I8Vpa3vag5txTYjRDog/edit
+Full-Stack Development:https://docs.google.com/spreadsheets/d/1Ym8cd6n5j6UANmZutO-glyE6IucB9EVNyBy_wjn2aBs/edit
+Python:https://docs.google.com/spreadsheets/d/16pQEoWlqmWkOXGkwn_-W37NldNBF2S_2yvZR5rQG5Ao/edit
+Java:https://docs.google.com/spreadsheets/d/1O-EExQ8YOntk-oLrJN4DJGJcBlOiRcVlg00zzWYG1Aw/edit
+Cloud:PASTE_CLOUD_GOOGLE_SHEET_URL
+Aptitude:https://docs.google.com/spreadsheets/d/15qUvRXdF5p1_7AZlRVoIWy-G_XgBHogFzh1y5sICUdI/edit
