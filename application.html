@@ -163,18 +163,12 @@ form.addEventListener("submit", async event => {
     formData.delete("educationOther");
     formData.delete("yearOther");
 
-    // Send URL-encoded data. Apps Script reliably exposes these fields
-    // through e.parameter (unlike multipart FormData in some deployments).
-    const encodedData = new URLSearchParams();
-    for (const [key, value] of formData.entries()) {
-        encodedData.append(key, value);
-    }
-
     try {
-        // no-cors hides the server response; verify the new row in Sheets.
+        // Apps Script cross-origin response is opaque in no-cors mode.
+        // The request is sent, but the browser cannot verify the sheet write.
         await fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
-            body: encodedData,
+            body: formData,
             mode: "no-cors"
         });
         form.style.display = "none";
