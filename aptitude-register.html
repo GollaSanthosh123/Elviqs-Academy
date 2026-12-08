@@ -26,66 +26,84 @@ body{font-family:Arial,sans-serif;background:#f5fbff;color:#082f6b;min-height:10
 .submit-btn:hover{background:#0667b2}
 .submit-btn:disabled{background:#999;cursor:not-allowed}
 .error{display:none;margin-top:18px;padding:14px;background:#fee2e2;color:#b91c1c;border-radius:8px;text-align:center;font-size:15px}
-.success{display:none;text-align:center;padding:20px 10px}
+.success{display:none;text-align:center;padding:30px 10px}
 .success h2{color:#16a34a;font-size:32px;margin-bottom:18px}
 .success>p{color:#222;font-size:18px;line-height:1.6}
-@media(max-width:768px){body{padding:25px 15px 45px}.back-button{margin-left:5px;margin-bottom:35px;font-size:17px}.page-header{margin-bottom:35px}.eyebrow{font-size:14px;letter-spacing:2px;gap:8px;margin-bottom:25px}.eyebrow span{width:25px;height:3px}.page-header h1{font-size:34px}.page-header p{font-size:16px}.card{padding:30px 20px;border-radius:20px}.field label{font-size:17px}.field input{height:55px;padding:13px 15px;font-size:16px}.submit-btn{height:55px;font-size:16px}.success h2{font-size:27px}}
+@media(max-width:768px){body{padding:25px 15px 45px}.back-button{margin-left:5px;margin-bottom:35px;font-size:17px}.page-header{margin-bottom:35px}.eyebrow{font-size:14px;letter-spacing:2px;gap:8px;margin-bottom:25px}.eyebrow span{width:25px;height:3px}.page-header h1{font-size:34px}.page-header p{font-size:16px}.card{padding:30px 20px;border-radius:20px}.field label{font-size:17px}.field input{height:55px;padding:13px 15px;font-size:16px}.submit-btn{height:55px;font-size:16px}.success h2{font-size:27px}.success>p{font-size:16px}}
 </style>
 </head>
 <body>
 <a href="index.html" class="back-button">← Back to Elviq's Academy</a>
+
 <div class="page-header">
-<div class="eyebrow"><span></span> ELVIQ'S ACADEMY · APTITUDE CHALLENGE</div>
-<h1>Aptitude <strong>Challenge Registration</strong></h1>
-<p>Fill in the details below to enroll for the Elviq's Academy Aptitude Challenge.</p>
+  <div class="eyebrow"><span></span> ELVIQ'S ACADEMY · APTITUDE CHALLENGE</div>
+  <h1>Aptitude <strong>Challenge Registration</strong></h1>
+  <p>Fill in the details below to enroll for the Elviq's Academy Aptitude Challenge.</p>
 </div>
+
 <div class="card">
-<form id="aptitudeRegistrationForm">
-<div class="field"><label for="fullName">1. Full Name *</label><input id="fullName" type="text" name="fullName" required placeholder="Enter your full name"></div>
-<div class="field"><label for="email">2. Email *</label><input id="email" type="email" name="email" required placeholder="Enter your email address"></div>
-<div class="field"><label for="mobile">3. Mobile Number / WhatsApp Number *</label><input id="mobile" type="tel" name="mobile" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="Enter your 10-digit mobile number"></div>
-<div class="field"><label for="college">4. College / Institute Name *</label><input id="college" type="text" name="college" required placeholder="Enter your college / institute name"></div>
-<div class="field"><label for="cityState">5. City / State *</label><input id="cityState" type="text" name="cityState" required placeholder="Example: Madanapalle, Andhra Pradesh"></div>
-<div class="field"><label for="education">6. Education *</label><input id="education" type="text" name="education" required placeholder="Example: B.Tech"></div>
-<div class="field"><label for="yearStudy">7. Year of Study *</label><input id="yearStudy" type="text" name="yearStudy" required placeholder="Example: 3rd Year"></div>
-<div class="field"><label for="branch">8. Branch / Specialization *</label><input id="branch" type="text" name="branch" required placeholder="Example: CSE - Data Science"></div>
-<button type="submit" class="submit-btn" id="submitBtn">Enroll for Aptitude Challenge</button>
-<div class="error" id="errorMessage" role="alert"></div>
-</form>
-<div class="success" id="successMessage">
-<h2>Registration Request Sent ✓</h2>
-<p>Thank you for registering for the Elviq's Academy Aptitude Challenge.</p>
-<p style="margin-top:15px">Your registration request has been sent. The academy's participant sheet is the final record of successful registration.</p>
+  <form id="aptitudeRegistrationForm">
+    <div class="field"><label for="fullName">1. Full Name *</label><input id="fullName" type="text" name="fullName" required placeholder="Enter your full name"></div>
+    <div class="field"><label for="email">2. Email *</label><input id="email" type="email" name="email" required placeholder="Enter your email address"></div>
+    <div class="field"><label for="mobile">3. Mobile Number / WhatsApp Number *</label><input id="mobile" type="tel" name="mobile" required inputmode="numeric" pattern="[0-9]{10}" maxlength="10" placeholder="Enter your 10-digit mobile number"></div>
+    <div class="field"><label for="college">4. College / Institute Name *</label><input id="college" type="text" name="college" required placeholder="Enter your college / institute name"></div>
+    <div class="field"><label for="cityState">5. City / State *</label><input id="cityState" type="text" name="cityState" required placeholder="Example: Madanapalle, Andhra Pradesh"></div>
+    <div class="field"><label for="education">6. Education *</label><input id="education" type="text" name="education" required placeholder="Example: B.Tech"></div>
+    <div class="field"><label for="yearStudy">7. Year of Study *</label><input id="yearStudy" type="text" name="yearStudy" required placeholder="Example: 3rd Year"></div>
+    <div class="field"><label for="branch">8. Branch / Specialization *</label><input id="branch" type="text" name="branch" required placeholder="Example: CSE - Data Science"></div>
+
+    <button type="submit" class="submit-btn" id="submitBtn">Enroll for Aptitude Challenge</button>
+    <div class="error" id="errorMessage" role="alert"></div>
+  </form>
+
+  <div class="success" id="successMessage" role="status" aria-live="polite">
+    <h2>Registration Successful!</h2>
+    <p>Thanks for registering. Please check your email for the confirmation and WhatsApp group invitation.</p>
+  </div>
 </div>
-</div>
+
 <script>
 const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzSl7e3zdRJWWqQCgvRkkgluu1uGs07SxlbP_jtRsS6JXoj6iYN8lDXPTDEp-k9aHXH/exec";
+
 const registrationForm = document.getElementById("aptitudeRegistrationForm");
 const submitBtn = document.getElementById("submitBtn");
 const successMessage = document.getElementById("successMessage");
 const errorMessage = document.getElementById("errorMessage");
 
 registrationForm.addEventListener("submit", async event => {
-    event.preventDefault();
-    submitBtn.disabled = true;
-    submitBtn.textContent = "Sending Registration...";
-    errorMessage.style.display = "none";
+  event.preventDefault();
 
-    try {
-        await fetch(GOOGLE_SCRIPT_URL, {
-            method: "POST",
-            body: new FormData(registrationForm),
-            mode: "no-cors"
-        });
-        registrationForm.style.display = "none";
-        successMessage.style.display = "block";
-    } catch (error) {
-        console.error("Aptitude registration request error:", error);
-        errorMessage.textContent = "Unable to send registration. Please check your connection and try again.";
-        errorMessage.style.display = "block";
-        submitBtn.disabled = false;
-        submitBtn.textContent = "Enroll for Aptitude Challenge";
+  if (!registrationForm.reportValidity()) return;
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting...";
+  errorMessage.style.display = "none";
+
+  try {
+    // Send as URL-encoded form data so Apps Script can read e.parameter.
+    const formData = new FormData(registrationForm);
+    const encodedData = new URLSearchParams();
+
+    for (const [key, value] of formData.entries()) {
+      encodedData.append(key, value);
     }
+
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      body: encodedData,
+      mode: "no-cors"
+    });
+
+    registrationForm.style.display = "none";
+    successMessage.style.display = "block";
+
+  } catch (error) {
+    console.error("Aptitude registration request error:", error);
+    errorMessage.textContent = "Unable to send registration. Please check your internet connection and try again.";
+    errorMessage.style.display = "block";
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Enroll for Aptitude Challenge";
+  }
 });
 </script>
 </body>
