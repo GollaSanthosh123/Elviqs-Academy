@@ -110,9 +110,9 @@
 </form>
 <div class="application-success" id="applicationSuccess">
 <div class="success-icon">✅</div>
-<h2>Application Request Sent</h2>
+<h2>Registration Successful!</h2>
 <p>Thank you for applying to <strong>Elviq's Academy</strong>.</p>
-<p>Your application request has been sent. Because the browser cannot read the Apps Script response in this cross-origin setup, please contact the academy if you do not receive confirmation.</p>
+<p>Your registration request has been sent to Elviq's Academy. Please check your email for the confirmation and WhatsApp group invitation. If you do not receive an email, contact the academy. Your details should also be verified in the selected Google Sheet.</p>
 <a href="index.html" class="button secondary-button">← Back to Website</a>
 </div>
 </div>
@@ -147,7 +147,7 @@ if (requestedDomain) {
     if (target) target.checked = true;
 }
 
-form.addEventListener("submit", async event => {
+form.addEventListener("submit", event => {
     event.preventDefault();
     errorBox.style.display = "none";
     submitButton.disabled = true;
@@ -163,23 +163,42 @@ form.addEventListener("submit", async event => {
     formData.delete("educationOther");
     formData.delete("yearOther");
 
+    const encodedData = new URLSearchParams();
+    for (const [key, value] of formData.entries()) {
+        encodedData.append(key, value);
+    }
+
+    // Start sending the request. no-cors means the browser cannot read
+    // the Apps Script response, so the page cannot confirm the sheet write.
+    let request;
     try {
-        // Apps Script cross-origin response is opaque in no-cors mode.
-        // The request is sent, but the browser cannot verify the sheet write.
-        await fetch(GOOGLE_SCRIPT_URL, {
+        request = fetch(GOOGLE_SCRIPT_URL, {
             method: "POST",
-            body: formData,
+            body: encodedData,
             mode: "no-cors"
         });
-        form.style.display = "none";
-        success.style.display = "block";
     } catch (error) {
         console.error("Application request error:", error);
-        errorBox.textContent = "Unable to send your application. Please check your connection and try again.";
+        errorBox.textContent = "Unable to start your application request. Please try again.";
         errorBox.style.display = "block";
         submitButton.disabled = false;
         submitButton.textContent = "Submit Application →";
+        return;
     }
+
+    // Display the acknowledgement without waiting for the opaque response.
+    form.style.display = "none";
+    success.style.display = "block";
+
+    request.catch(error => {
+        console.error("Application network error:", error);
+        success.style.display = "none";
+        form.style.display = "block";
+        errorBox.textContent = "The request could not be sent because of a network problem. Please try again.";
+        errorBox.style.display = "block";
+        submitButton.disabled = false;
+        submitButton.textContent = "Submit Application →";
+    });
 });
 </script>
 </body>
